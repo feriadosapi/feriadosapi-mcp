@@ -11,6 +11,12 @@ export function registerEstadosTools(server: McpServer) {
 Use quando precisar consultar as siglas dos estados ou quando o usuário perguntar "quais são os estados do Brasil".
 Retorna sigla (UF) e nome completo de cada estado.`,
             inputSchema: z.object({}),
+            annotations: {
+                readOnlyHint: true,
+                destructiveHint: false,
+                idempotentHint: true,
+                openWorldHint: false,
+            },
         },
         async (_args, extra) => {
             try {

@@ -33,6 +33,12 @@ O Brasil possui mais de 5.500 municípios; use o filtro de UF para resultados ma
                     .optional()
                     .describe("Itens por página (default: 50, max: 100)"),
             }),
+            annotations: {
+                readOnlyHint: true,
+                destructiveHint: false,
+                idempotentHint: true,
+                openWorldHint: false,
+            },
         },
         async ({ uf, page, limit }, extra) => {
             try {
