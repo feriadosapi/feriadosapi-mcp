@@ -12,6 +12,7 @@ Use quando precisar consultar as siglas dos estados ou quando o usuário pergunt
 Retorna sigla (UF) e nome completo de cada estado.`,
             inputSchema: z.object({}),
             annotations: {
+                title: "Listar Estados do Brasil",
                 readOnlyHint: true,
                 destructiveHint: false,
                 idempotentHint: true,

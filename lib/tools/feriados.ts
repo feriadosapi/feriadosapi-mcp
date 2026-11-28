@@ -73,7 +73,7 @@ Retorna lista paginada de feriados com nome, data (DD/MM/YYYY), tipo, descriçã
                     .optional()
                     .describe("Se true, retorna apenas feriados bancários (calendário FEBRABAN)"),
             }),
-            annotations: READ_ONLY_ANNOTATIONS,
+            annotations: { ...READ_ONLY_ANNOTATIONS, title: "Buscar Feriados" },
         },
         async ({ date, type, uf, ibge, ano, month, bancarios }, extra) => {
             try {
@@ -130,7 +130,7 @@ Se nenhum ano for informado, retorna feriados de todos os anos disponíveis.`,
                     .optional()
                     .describe("Se true, retorna apenas feriados bancários (calendário FEBRABAN)"),
             }),
-            annotations: READ_ONLY_ANNOTATIONS,
+            annotations: { ...READ_ONLY_ANNOTATIONS, title: "Feriados Nacionais" },
         },
         async ({ ano, facultativos, bancarios }, extra) => {
             try {
@@ -198,7 +198,7 @@ As siglas dos estados (UF) são: AC, AL, AP, AM, BA, CE, DF, ES, GO, MA, MT, MS,
                     .optional()
                     .describe("Se true, retorna apenas feriados bancários (calendário FEBRABAN)"),
             }),
-            annotations: READ_ONLY_ANNOTATIONS,
+            annotations: { ...READ_ONLY_ANNOTATIONS, title: "Feriados por Estado" },
         },
         async ({ uf, ano, facultativos, bancarios }, extra) => {
             try {
@@ -267,7 +267,7 @@ Exemplos de códigos IBGE: São Paulo = 3550308, Rio de Janeiro = 3304557, Belo 
                     .optional()
                     .describe("Se true, retorna apenas feriados bancários (calendário FEBRABAN)"),
             }),
-            annotations: READ_ONLY_ANNOTATIONS,
+            annotations: { ...READ_ONLY_ANNOTATIONS, title: "Feriados por Cidade" },
         },
         async ({ ibge, ano, facultativos, bancarios }, extra) => {
             try {
@@ -322,7 +322,7 @@ Se retornar lista vazia, a data NÃO é feriado.`,
                     .string()
                     .describe("Data no formato YYYY-MM-DD (ex: 2026-12-25)"),
             }),
-            annotations: READ_ONLY_ANNOTATIONS,
+            annotations: { ...READ_ONLY_ANNOTATIONS, title: "Verificar se Data é Feriado" },
         },
         async ({ data: dateStr }, extra) => {
             try {
@@ -392,7 +392,7 @@ Pode filtrar por estado (UF) ou município (IBGE) para incluir feriados bancári
                     .optional()
                     .describe("Se true, inclui feriados facultativos bancários"),
             }),
-            annotations: READ_ONLY_ANNOTATIONS,
+            annotations: { ...READ_ONLY_ANNOTATIONS, title: "Feriados Bancários (FEBRABAN)" },
         },
         async ({ ano, uf, ibge, facultativos }, extra) => {
             try {
@@ -449,7 +449,7 @@ Considera o calendário oficial FEBRABAN incluindo Carnaval, Quarta de Cinzas, C
                     .string()
                     .describe("Data no formato YYYY-MM-DD (ex: 2026-02-16)"),
             }),
-            annotations: READ_ONLY_ANNOTATIONS,
+            annotations: { ...READ_ONLY_ANNOTATIONS, title: "Verificar Dia Útil Bancário" },
         },
         async ({ data: dateStr }, extra) => {
             try {
