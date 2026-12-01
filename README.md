@@ -8,9 +8,12 @@ agente de IA favorito usando o [Model Context Protocol](https://modelcontextprot
 [![GitHub issues](https://img.shields.io/github/issues/feriadosapi/feriadosapi-mcp?style=flat-square)](https://github.com/feriadosapi/feriadosapi-mcp/issues)
 [![GitHub last commit](https://img.shields.io/github/last-commit/feriadosapi/feriadosapi-mcp?style=flat-square)](https://github.com/feriadosapi/feriadosapi-mcp/commits/main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![Claude Connectors Directory](https://img.shields.io/badge/Claude_Directory-Published-D97757?style=flat-square)](https://claude.ai/directory/feriados-api)
 [![smithery badge](https://smithery.ai/badge/feriadosapi/brazilian-holidays)](https://smithery.ai/servers/feriadosapi/brazilian-holidays)
 
 ## ⚡ Quick Start
+
+> ✨ **Oficial no Diretório do Claude:** Instale em 1 clique no Claude (web, desktop, mobile e Claude Code) em [claude.ai/directory/feriados-api](https://claude.ai/directory/feriados-api).
 
 ### Opção 1: URL Remota com OAuth 2.1 (Recomendado — Sem copiar chaves!)
 

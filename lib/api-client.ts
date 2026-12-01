@@ -1,3 +1,33 @@
+export class PlanRestrictionError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = "PlanRestrictionError";
+    }
+}
+
+export function formatToolError(error: unknown) {
+    if (error instanceof PlanRestrictionError) {
+        return {
+            content: [
+                {
+                    type: "text" as const,
+                    text: `🔒 ${error.message}\n\nEste recurso requer um plano pago da Feriados API (a partir de R$ 39/mês). O plano Free cobre feriados nacionais, estaduais, bancários (FEBRABAN) e as 27 capitais. Faça upgrade em https://feriadosapi.com/dashboard`,
+                },
+            ],
+        };
+    }
+
+    return {
+        content: [
+            {
+                type: "text" as const,
+                text: `❌ Erro: ${error instanceof Error ? error.message : String(error)}`,
+            },
+        ],
+        isError: true,
+    };
+}
+
 export const MCP_VERSION = "1.0.21";
 
 const BASE_URL =
@@ -71,7 +101,7 @@ export async function feriadosApi<T>(options: ApiRequestOptions): Promise<T> {
                     "API Key inválida ou ausente. Verifique sua chave em https://feriadosapi.com/dashboard"
                 );
             case 403:
-                throw new Error(`Acesso negado: ${errorMessage}`);
+                throw new PlanRestrictionError(`Acesso negado: ${errorMessage}`);
             case 429:
                 throw new Error(
                     `Limite de requisições excedido (${errorMessage}). Para aumentar o limite ou cota mensal, faça upgrade em https://feriadosapi.com/dashboard`

@@ -2,9 +2,13 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { registerEstadosTools } from "../../../lib/tools/estados";
 
-vi.mock("../../../lib/api-client", () => ({
-    feriadosApi: vi.fn(),
-}));
+vi.mock("../../../lib/api-client", async (importOriginal) => {
+    const actual = await importOriginal<typeof import("../../../lib/api-client")>();
+    return {
+        ...actual,
+        feriadosApi: vi.fn(),
+    };
+});
 
 import { feriadosApi } from "../../../lib/api-client";
 const mockApi = vi.mocked(feriadosApi);

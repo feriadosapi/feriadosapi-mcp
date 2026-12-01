@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { feriadosApi } from "../api-client";
+import { feriadosApi, formatToolError } from "../api-client";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function formatHolidayList(feriados: any[]): string {
@@ -90,15 +90,7 @@ Retorna lista paginada de feriados com nome, data (DD/MM/YYYY), tipo, descriçã
                     formatHolidayList(data.feriados) + formatMeta(data.meta);
                 return { content: [{ type: "text" as const, text }] };
             } catch (error) {
-                return {
-                    content: [
-                        {
-                            type: "text" as const,
-                            text: `❌ Erro: ${error instanceof Error ? error.message : String(error)}`,
-                        },
-                    ],
-                    isError: true,
-                };
+                return formatToolError(error);
             }
         }
     );
@@ -159,15 +151,7 @@ Se nenhum ano for informado, retorna feriados de todos os anos disponíveis.`,
                     formatMeta(data.meta);
                 return { content: [{ type: "text" as const, text }] };
             } catch (error) {
-                return {
-                    content: [
-                        {
-                            type: "text" as const,
-                            text: `❌ Erro: ${error instanceof Error ? error.message : String(error)}`,
-                        },
-                    ],
-                    isError: true,
-                };
+                return formatToolError(error);
             }
         }
     );
@@ -226,15 +210,7 @@ As siglas dos estados (UF) são: AC, AL, AP, AM, BA, CE, DF, ES, GO, MA, MT, MS,
                     formatMeta(data.meta);
                 return { content: [{ type: "text" as const, text }] };
             } catch (error) {
-                return {
-                    content: [
-                        {
-                            type: "text" as const,
-                            text: `❌ Erro: ${error instanceof Error ? error.message : String(error)}`,
-                        },
-                    ],
-                    isError: true,
-                };
+                return formatToolError(error);
             }
         }
     );
@@ -295,15 +271,7 @@ Exemplos de códigos IBGE: São Paulo = 3550308, Rio de Janeiro = 3304557, Belo 
                     formatMeta(data.meta);
                 return { content: [{ type: "text" as const, text }] };
             } catch (error) {
-                return {
-                    content: [
-                        {
-                            type: "text" as const,
-                            text: `❌ Erro: ${error instanceof Error ? error.message : String(error)}`,
-                        },
-                    ],
-                    isError: true,
-                };
+                return formatToolError(error);
             }
         }
     );
@@ -351,15 +319,7 @@ Se retornar lista vazia, a data NÃO é feriado.`,
                     formatHolidayList(data.feriados);
                 return { content: [{ type: "text" as const, text }] };
             } catch (error) {
-                return {
-                    content: [
-                        {
-                            type: "text" as const,
-                            text: `❌ Erro: ${error instanceof Error ? error.message : String(error)}`,
-                        },
-                    ],
-                    isError: true,
-                };
+                return formatToolError(error);
             }
         }
     );
@@ -422,15 +382,7 @@ Pode filtrar por estado (UF) ou município (IBGE) para incluir feriados bancári
                     formatMeta(data.meta);
                 return { content: [{ type: "text" as const, text }] };
             } catch (error) {
-                return {
-                    content: [
-                        {
-                            type: "text" as const,
-                            text: `❌ Erro: ${error instanceof Error ? error.message : String(error)}`,
-                        },
-                    ],
-                    isError: true,
-                };
+                return formatToolError(error);
             }
         }
     );
@@ -481,15 +433,7 @@ Considera o calendário oficial FEBRABAN incluindo Carnaval, Quarta de Cinzas, C
 
                 return { content: [{ type: "text" as const, text }] };
             } catch (error) {
-                return {
-                    content: [
-                        {
-                            type: "text" as const,
-                            text: `❌ Erro: ${error instanceof Error ? error.message : String(error)}`,
-                        },
-                    ],
-                    isError: true,
-                };
+                return formatToolError(error);
             }
         }
     );

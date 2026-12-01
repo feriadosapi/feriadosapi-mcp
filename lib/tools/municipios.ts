@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { feriadosApi } from "../api-client";
+import { feriadosApi, formatToolError } from "../api-client";
 
 export function registerMunicipiosTools(server: McpServer) {
     server.registerTool(
@@ -69,15 +69,7 @@ O Brasil possui mais de 5.500 municípios; use o filtro de UF para resultados ma
                     `\n\n📊 Total: ${data.meta.total} | Página ${data.meta.page}/${data.meta.total_pages}`;
                 return { content: [{ type: "text" as const, text }] };
             } catch (error) {
-                return {
-                    content: [
-                        {
-                            type: "text" as const,
-                            text: `❌ Erro: ${error instanceof Error ? error.message : String(error)}`,
-                        },
-                    ],
-                    isError: true,
-                };
+                return formatToolError(error);
             }
         }
     );

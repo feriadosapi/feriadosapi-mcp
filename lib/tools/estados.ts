@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { feriadosApi } from "../api-client";
+import { feriadosApi, formatToolError } from "../api-client";
 
 export function registerEstadosTools(server: McpServer) {
     server.registerTool(
@@ -36,15 +36,7 @@ Retorna sigla (UF) e nome completo de cada estado.`,
                 const text = `🇧🇷 Estados do Brasil (${data.total})\n\n${list}`;
                 return { content: [{ type: "text" as const, text }] };
             } catch (error) {
-                return {
-                    content: [
-                        {
-                            type: "text" as const,
-                            text: `❌ Erro: ${error instanceof Error ? error.message : String(error)}`,
-                        },
-                    ],
-                    isError: true,
-                };
+                return formatToolError(error);
             }
         }
     );

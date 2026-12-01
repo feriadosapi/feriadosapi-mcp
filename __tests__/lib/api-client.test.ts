@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { feriadosApi, enableEnvApiKeyFallback } from "../../lib/api-client";
+import { feriadosApi, enableEnvApiKeyFallback, PlanRestrictionError, formatToolError } from "../../lib/api-client";
 
 // Mock global fetch
 const mockFetch = vi.fn();
@@ -239,5 +239,18 @@ describe("feriadosApi", () => {
 
         const result = await feriadosApi({ path: "/feriados" });
         expect(result).toEqual(mockData);
+    });
+
+    it("deve formatar PlanRestrictionError (403) sem isError: true para não inflar métricas de erro", () => {
+        const res = formatToolError(new PlanRestrictionError("Acesso negado: Upgrade required"));
+        expect("isError" in res).toBe(false);
+        expect(res.content[0].text).toContain("Upgrade required");
+        expect(res.content[0].text).toContain("https://feriadosapi.com/dashboard");
+    });
+
+    it("deve manter isError: true para erros inesperados", () => {
+        const res = formatToolError(new Error("Falha de rede"));
+        expect(res.isError).toBe(true);
+        expect(res.content[0].text).toContain("Falha de rede");
     });
 });
