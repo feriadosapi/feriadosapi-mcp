@@ -9,11 +9,22 @@ agente de IA favorito usando o [Model Context Protocol](https://modelcontextprot
 [![GitHub last commit](https://img.shields.io/github/last-commit/feriadosapi/feriadosapi-mcp?style=flat-square)](https://github.com/feriadosapi/feriadosapi-mcp/commits/main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![Claude Connectors Directory](https://img.shields.io/badge/Claude_Directory-Published-D97757?style=flat-square)](https://claude.ai/directory/feriados-api)
+[![Gemini CLI Extension](https://img.shields.io/badge/Gemini_CLI-Extension-4285F4?style=flat-square)](https://github.com/feriadosapi/feriadosapi-mcp)
 [![smithery badge](https://smithery.ai/badge/feriadosapi/brazilian-holidays)](https://smithery.ai/servers/feriadosapi/brazilian-holidays)
 
 ## ⚡ Quick Start
 
 > ✨ **Oficial no Diretório do Claude:** Instale em 1 clique no Claude (web, desktop, mobile e Claude Code) em [claude.ai/directory/feriados-api](https://claude.ai/directory/feriados-api).
+
+### Gemini CLI (Extensão em 1 comando)
+
+Instale diretamente como extensão oficial do Gemini CLI (usa OAuth 2.1 automático via `gemini-extension.json`):
+
+```bash
+gemini extensions install https://github.com/feriadosapi/feriadosapi-mcp
+```
+
+Depois, autentique sua conta no Gemini CLI com `/mcp auth feriadosapi`.
 
 ### Opção 1: URL Remota com OAuth 2.1 (Recomendado — Sem copiar chaves!)
 

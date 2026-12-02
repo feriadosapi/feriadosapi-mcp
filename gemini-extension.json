@@ -1,0 +1,12 @@
+{
+  "name": "feriados-api",
+  "version": "1.0.21",
+  "description": "Consulte feriados brasileiros (nacionais, estaduais, 5.571 municípios) e calendário bancário FEBRABAN no Gemini CLI via OAuth 2.1.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "feriadosapi": {
+      "httpUrl": "https://mcp.feriadosapi.com/api/mcp",
+      "authProviderType": "dynamic_discovery"
+    }
+  }
+}
