@@ -189,6 +189,41 @@ describe("feriadosApi", () => {
         );
     });
 
+    it("deve priorizar a message detalhada no 429 (ex.: limite de 200 req/hora no Free)", async () => {
+        mockFetch.mockResolvedValueOnce({
+            ok: false,
+            status: 429,
+            statusText: "Too Many Requests",
+            json: () =>
+                Promise.resolve({
+                    error: "Rate limit exceeded",
+                    code: "free_rate_limit_exceeded",
+                    message: "You have exceeded the Free plan rate limit of 200 requests per hour.",
+                }),
+        });
+
+        await expect(feriadosApi({ path: "/feriados/nacionais" })).rejects.toThrow(
+            "200 requests per hour"
+        );
+    });
+
+    it("deve tratar 403 api_key_blocked com a mensagem de desbloqueio em vez de erro de plano", async () => {
+        mockFetch.mockResolvedValueOnce({
+            ok: false,
+            status: 403,
+            statusText: "Forbidden",
+            json: () =>
+                Promise.resolve({
+                    error: "api_key_blocked",
+                    message: "This API key has been temporarily paused. Log in to https://feriadosapi.com/dashboard?tab=api-keys to unlock it.",
+                }),
+        });
+
+        await expect(feriadosApi({ path: "/feriados/nacionais" })).rejects.toThrow(
+            "Chave de API pausada/bloqueada"
+        );
+    });
+
     it("deve lançar erro específico para 404", async () => {
         mockFetch.mockResolvedValueOnce({
             ok: false,

@@ -12,7 +12,9 @@ describe("GET /llms.txt", () => {
         expect(body).toContain("@feriados-api/mcp-server");
         expect(body).toContain("feriados_bancarios");
         expect(body).toContain("verificar_dia_util_bancario");
-        expect(body).toContain("60 req/min");
+        expect(body).toContain("200 req/hora");
+        expect(body).toContain("300 req/min");
+        expect(body).not.toContain("1.000 req/min");
         expect(body).not.toContain("100 requisições");
     });
 });

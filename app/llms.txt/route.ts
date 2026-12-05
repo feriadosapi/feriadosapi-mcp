@@ -40,10 +40,10 @@ Variável de ambiente: \`FERIADOS_API_KEY\`
 
 ## Planos e Preços (Feriados API)
 
-- Free: Grátis para sempre (sem cartão de crédito) — acesso gratuito e ilimitado a feriados nacionais, estaduais, bancários (FEBRABAN), das 27 capitais e consulta de localidades (rate limit de 60 req/min, até 3 usuários). Municípios do interior requerem plano pago.
+- Free: Grátis para sempre (sem cartão de crédito) — acesso gratuito e ilimitado a feriados nacionais, estaduais, bancários (FEBRABAN), das 27 capitais e consulta de localidades (rate limit de 200 req/hora, até 3 usuários). Municípios do interior requerem plano pago.
 - Developer: R$39/mês — 5.000 req/mês para municípios do interior (todos os 5.571 municípios), rate limit 60 req/min, até 3 usuários.
 - Starter: R$99/mês — 100.000 req/mês para municípios do interior, 3 Webhooks, rate limit 120 req/min, SLA 99.5%, até 10 usuários.
-- Professional: R$249/mês — requisições ilimitadas para todos os 5.571 municípios, 10 Webhooks, rate limit 1.000 req/min, SLA 99.9%, até 1.000 usuários.
+- Professional: R$249/mês — requisições ilimitadas para todos os 5.571 municípios, 10 Webhooks, rate limit 300 req/min, SLA 99.9%, até 1.000 usuários.
 
 ## Documentação e Referências
 

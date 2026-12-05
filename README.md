@@ -65,7 +65,7 @@ Ou diretamente na URL:
 https://mcp.feriadosapi.com/api/mcp?apiKey=sk_live_sua_chave_aqui
 ```
 
-> 💡 Crie uma conta gratuita em [feriadosapi.com](https://feriadosapi.com) — acesso gratuito a feriados nacionais, estaduais, capitais e calendário bancário (60 req/min).
+> 💡 Crie uma conta gratuita em [feriadosapi.com](https://feriadosapi.com) — acesso gratuito a feriados nacionais, estaduais, capitais e calendário bancário (200 req/hora).
 
 ### Opção 3: Via `npx` (Execução Local / `stdio`)
 

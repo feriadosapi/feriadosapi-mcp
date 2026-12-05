@@ -94,6 +94,8 @@ export async function feriadosApi<T>(options: ApiRequestOptions): Promise<T> {
         const errorBody = await response.json().catch(() => ({}));
         const errorMessage =
             errorBody.error || errorBody.message || response.statusText;
+        const detailedMessage =
+            errorBody.message || errorBody.error || response.statusText;
 
         switch (response.status) {
             case 401:
@@ -101,10 +103,13 @@ export async function feriadosApi<T>(options: ApiRequestOptions): Promise<T> {
                     "API Key inválida ou ausente. Verifique sua chave em https://feriadosapi.com/dashboard"
                 );
             case 403:
+                if (errorBody.error === "api_key_blocked") {
+                    throw new Error(`Chave de API pausada/bloqueada: ${detailedMessage}`);
+                }
                 throw new PlanRestrictionError(`Acesso negado: ${errorMessage}`);
             case 429:
                 throw new Error(
-                    `Limite de requisições excedido (${errorMessage}). Para aumentar o limite ou cota mensal, faça upgrade em https://feriadosapi.com/dashboard`
+                    `Limite de requisições excedido (${detailedMessage}). Para aumentar o limite ou cota mensal, faça upgrade em https://feriadosapi.com/dashboard`
                 );
             case 404:
                 throw new Error(`Recurso não encontrado: ${errorMessage}`);
