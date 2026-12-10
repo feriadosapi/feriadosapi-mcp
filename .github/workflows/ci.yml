@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    name: Tests & Build
+    name: Tests & Build (stdio)
     runs-on: ubuntu-latest
 
     steps:
@@ -16,17 +16,17 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Run tests
         run: npm test
-
-      - name: Build Next.js
-        run: npm run build
 
       - name: Build stdio (npm package)
         run: npm run build:stdio

@@ -1,7 +1,7 @@
 {
   "name": "@feriados-api/mcp-server",
   "version": "1.0.21",
-  "description": "MCP Server para a API de Feriados Brasileiros — consulte feriados nacionais, estaduais e municipais direto no seu agente de IA",
+  "description": "MCP Server (stdio/npx) para a API de Feriados Brasileiros — consulte feriados nacionais, estaduais e municipais direto no seu agente de IA",
   "publishConfig": {
     "access": "public"
   },
@@ -24,11 +24,9 @@
     "README.md"
   ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "build": "tsup src/stdio.ts --format esm --outDir dist",
     "build:stdio": "tsup src/stdio.ts --format esm --outDir dist",
-    "start": "next start",
-    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -40,20 +38,10 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.2",
-    "mcp-handler": "^1.0.7",
     "zod": "^4.3.6"
   },
   "devDependencies": {
     "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@vercel/analytics": "^1.6.1",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.6",
-    "lucide-react": "^0.576.0",
-    "next": "16.1.6",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
     "tsup": "^8.5.1",
     "typescript": "^5",
     "vitest": "^4.0.18"

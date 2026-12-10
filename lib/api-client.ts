@@ -91,7 +91,10 @@ export async function feriadosApi<T>(options: ApiRequestOptions): Promise<T> {
     });
 
     if (!response.ok) {
-        const errorBody = await response.json().catch(() => ({}));
+        const errorBody = (await response.json().catch(() => ({}))) as {
+            error?: string;
+            message?: string;
+        };
         const errorMessage =
             errorBody.error || errorBody.message || response.statusText;
         const detailedMessage =
